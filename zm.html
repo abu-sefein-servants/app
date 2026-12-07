@@ -51,6 +51,26 @@ input{font:inherit;font-size:16px;width:100%;padding:13px 14px;border-radius:14p
 .err{color:var(--no);font-size:13px;min-height:20px;margin:6px 0 0}
 .msg{text-align:center;padding:40px 10px;color:var(--dim);line-height:1.8}
 a{color:var(--gold)}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}
+.kpi.k4{grid-template-columns:repeat(2,1fr)}
+.kpi b small{font-size:13px;color:var(--dim);font-weight:400}
+.hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding:8px 4px 0}
+.hist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.hist i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffe3a6,#d9a441);min-height:3px}
+.hist b{font-size:13px;color:var(--gold)}
+.hist span{font-size:11px;color:var(--dim);white-space:nowrap}
+.hb{display:grid;grid-template-columns:62px 1fr 52px;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+.hb .t{height:12px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.hb .t i{display:block;height:12px;border-radius:8px;background:var(--gold)}
+.hb .t i.lo{background:var(--no)}.hb .t i.mid{background:#f0b860}.hb .t i.hi{background:var(--ok)}
+.hb em{font-style:normal;color:var(--dim);text-align:left}
+.sc{padding:10px 4px;border-bottom:1px solid var(--edge)}.sc:last-child{border:0}
+.sc .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.sc .top b{font-weight:600}.sc .top i{font-style:normal;color:var(--gold);font-weight:700;white-space:nowrap}
+.sc .meta{font-size:12px;color:var(--dim);margin-top:3px}
+.sc .t{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}.sc .t i{display:block;height:6px;background:var(--gold);border-radius:6px}
+.medal{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);font-size:12px;margin-left:6px}
+.medal.g1{background:#ffd98a;color:#2a1660}.medal.g2{background:#d9dde6;color:#2a1660}.medal.g3{background:#d79a62;color:#2a1660}
 </style>
 </head>
 <body>
@@ -65,7 +85,7 @@ var CFG = {"apiKey": "AIzaSyCI2Joji2q_SrU1-TtRBEc1ZhgtbQNz95E", "authDomain": "a
 var BOSS = "abanoublouis1@gmail.com";
 var FAM = { f1:"أسرة ١", f2:"أسرة ٢", f3:"أسرة ٣", x:"مش مسجّلين في أسرة" };
 var SEC = 20, GRACE = 2;
-var root = document.getElementById("root"), db, me, data = null, pick = null, tab = "fam";
+var root = document.getElementById("root"), db, me, data = null, pick = null, rpick = null, tab = null;
 if(/[?&]embed=1/.test(location.search)) document.body.classList.add("emb");
 function ar(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -135,9 +155,66 @@ function load(){
 }
 function score(u, ch){
   var C = data.closed[ch]; if(!C) return null;
-  var q = (data.cfg[ch] || {}).q || 8, p = 0, t = 0, any = 0;
+  var q = (data.cfg[ch] || {}).q || 15, p = 0, t = 0, any = 0;
   for(var n = 1; n <= q; n++){ var a = C.a[u + "_" + n], k = C.k[String(n)]; if(a) any = 1; if(a && k){ var s = pts(a, k.k); p += s.p; t += s.t; } }
   return any ? { p:p, t:t } : null;
+}
+function detail(u, ch){
+  var C = data.closed[ch]; if(!C) return null;
+  var q = (data.cfg[ch] || {}).q || 15, p = 0, t = 0, ok = 0, any = 0;
+  for(var n = 1; n <= q; n++){ var a = C.a[u + "_" + n], k = C.k[String(n)]; if(a) any = 1; if(a && k){ if(a.c === k.k) ok++; var s = pts(a, k.k); p += s.p; t += s.t; } }
+  return any ? { p:p, t:t, ok:ok, q:q } : null;
+}
+function famName(f){ return f && f !== "x" && FAM[f] ? FAM[f] : (f === "x" ? "من غير أسرة" : ""); }
+function resTab(U){
+  var L = data.shut.slice(); if(!L.length) return '<div class="card">النتايج بتظهر بعد ما أول جولة تقفل.</div>';
+  if(!rpick || L.indexOf(rpick) < 0){ var real = L.filter(function(c){ return c !== "t"; }); rpick = (real.length ? real : L)[(real.length ? real : L).length - 1]; }
+  var ch = rpick, q = (data.cfg[ch] || {}).q || 15, max = q * 10, C = data.closed[ch] || { k:{}, a:{} };
+  var rows = U.map(function(u){ var d = detail(u, ch); return d ? { u:u, p:d.p, t:d.t, ok:d.ok } : null; }).filter(Boolean)
+    .sort(function(a, b){ return b.p - a.p || a.t - b.t; });
+  var sel = '<div class="sel">' + L.map(function(k){ return '<button data-r="' + k + '" class="' + (k === ch ? "on" : "") + '">' + nm(k) + "</button>"; }).join("") + "</div>";
+  if(!rows.length) return sel + '<div class="card">محدش لعب ' + nm(ch) + ".</div>";
+  var sum = rows.reduce(function(s, x){ return s + x.p; }, 0), okAll = rows.reduce(function(s, x){ return s + x.ok; }, 0);
+  var avg = Math.round(sum / rows.length), pc = Math.round(okAll / (rows.length * q) * 100);
+  var h = '<div class="kpi k4"><div><b>' + ar(rows.length) + '</b><span>لعبوا الجولة</span></div>' +
+    '<div><b>' + ar(avg) + ' <small>من ' + ar(max) + '</small></b><span>متوسط الدرجة</span></div>' +
+    '<div><b>' + ar(rows[0].p) + ' <small>من ' + ar(max) + '</small></b><span>أعلى درجة</span></div>' +
+    '<div><b>' + ar(pc) + '٪</b><span>من الإجابات صح</span></div></div>';
+  /* توزيع الدرجات */
+  var B = [0, 0, 0, 0, 0], step = max / 5;
+  rows.forEach(function(x){ var i = Math.min(4, Math.floor(x.p / step)); B[i]++; });
+  var bm = Math.max.apply(null, B) || 1;
+  h += '<h3>توزيع الدرجات</h3><div class="card"><div class="hist">' + B.map(function(c, i){
+    var lo = Math.round(i * step), hi = i === 4 ? max : Math.round((i + 1) * step) - 1;
+    return '<div><b>' + ar(c) + '</b><i style="height:' + Math.round(c / bm * 100) + '%"></i><span>' + ar(lo) + "–" + ar(hi) + "</span></div>";
+  }).join("") + "</div></div>";
+  /* الأسر */
+  var fams = ["f1", "f2", "f3", "x"].map(function(f){
+    var m = rows.filter(function(x){ return (data.players[x.u].fm || "") === f; });
+    var all = U.filter(function(u){ return (data.players[u].fm || "") === f; }).length;
+    return { f:f, n:m.length, all:all, avg: m.length ? Math.round(m.reduce(function(s, x){ return s + x.p; }, 0) / m.length) : 0 };
+  }).filter(function(x){ return x.all; });
+  h += '<h3>الأسر في ' + nm(ch) + '</h3><div class="card">' + fams.map(function(x){
+    return '<div class="hb"><span>' + (x.f === "x" ? "من غير أسرة" : FAM[x.f]) + '</span><div class="t"><i style="width:' + Math.round(x.avg / max * 100) + '%"></i></div><em>' + ar(x.avg) + "</em></div>" +
+      '<p class="sub" style="margin:-2px 0 8px;font-size:12px">لعب ' + ar(x.n) + " من " + ar(x.all) + " — متوسط " + ar(x.avg) + " من " + ar(max) + "</p>";
+  }).join("") + "</div>";
+  /* صعوبة الأسئلة */
+  h += '<h3>الأسئلة: نسبة اللي جاوبوا صح</h3><p class="sub">الأحمر = أصعب سؤال. مفيش نص الأسئلة هنا.</p><div class="card">';
+  for(var n = 1; n <= q; n++){
+    var k = C.k[String(n)], tot = 0, good = 0;
+    rows.forEach(function(x){ var a = C.a[x.u + "_" + n]; tot++; if(a && k && a.c === k.k) good++; });
+    var p = tot ? Math.round(good / tot * 100) : 0, cl = p < 40 ? "lo" : (p < 70 ? "mid" : "hi");
+    h += '<div class="hb"><span>سؤال ' + ar(n) + '</span><div class="t"><i class="' + cl + '" style="width:' + p + '%"></i></div><em>' + ar(p) + "٪</em></div>";
+  }
+  h += "</div>";
+  /* درجات الكل */
+  h += '<h3>درجات الكل</h3><div class="card">' + rows.map(function(x, i){
+    var P = data.players[x.u], md = i < 3 ? " g" + (i + 1) : "";
+    return '<div class="sc"><div class="top"><b><span class="medal' + md + '">' + ar(i + 1) + "</span>" + esc(P.n || "لاعب") + '</b><i>' + ar(x.p) + " من " + ar(max) + "</i></div>" +
+      '<div class="meta">' + ar(x.ok) + " صح من " + ar(q) + " — " + ar(x.t) + " ثانية" + (famName(P.fm) ? " — " + famName(P.fm) : "") + "</div>" +
+      '<div class="t"><i style="width:' + Math.round(x.p / max * 100) + '%"></i></div></div>';
+  }).join("") + "</div>";
+  return sel + h;
 }
 function tel(u){ var p = data.ph[u]; return p ? '<a href="tel:' + p + '">' + ar(p) + "</a>" : ""; }
 function person(u, cls, extra){
@@ -146,11 +223,13 @@ function person(u, cls, extra){
 }
 
 function draw(){
-  if(!data.chs.length){ root.innerHTML = '<h1>متابعة المسابقة</h1><p class="msg">المسابقة لسه مبدأتش. أول جولة: زكريا ١ يوم الثلاثاء ١ ديسمبر.</p>' + bossBox(); wireBoss(); return; }
+  if(!data.chs.length){ root.innerHTML = '<h1>متابعة المسابقة</h1><p class="msg">المسابقة لسه مبدأتش.</p>' + bossBox(); wireBoss(); return; }
   var U = Object.keys(data.players);
   var played = {}; U.forEach(function(u){ played[u] = data.chs.filter(function(ch){ return data.runs[u + "_" + ch]; }).length; });
   var body = "";
-  if(tab === "fam"){
+  if(!tab) tab = data.shut.length ? "res" : "fam";
+  if(tab === "res"){ body = resTab(U); }
+  else if(tab === "fam"){
     var c = data.cfg[pick], open = ms(c.c) >= Date.now();
     body = '<div class="sel">' + data.chs.map(function(k){ return '<button data-k="' + k + '" class="' + (k === pick ? "on" : "") + '">' + nm(k) + "</button>"; }).join("") + "</div>" +
       '<p class="sub">' + nm(pick) + (open ? " مفتوحة لحد " : " قفلت ") + new Date(ms(c.c)).toLocaleString("ar-EG", { weekday:"long", day:"numeric", month:"long", hour:"numeric", minute:"2-digit" }) + "</p>" +
@@ -184,7 +263,7 @@ function draw(){
       var rows = U.map(function(u){ var p = 0, t = 0, n = 0; L.forEach(function(ch){ var s = score(u, ch); if(s){ p += s.p; t += s.t; n++; } }); return { u:u, p:p, t:t, n:n }; })
         .filter(function(x){ return x.n; }).sort(function(a, b){ return b.p - a.p || a.t - b.t; });
       body += '<h3>الترتيب الفردي</h3><p class="sub">محسوب على ' + L.map(nm).join("، ") + ". التعادل بيتحسم بالوقت الأقل.</p>" +
-        '<div class="card">' + rows.map(function(x, i){ var P = data.players[x.u]; return '<div class="row"><b>' + ar(i + 1) + ". " + esc(P.n) + " <small>" + (FAM[P.fm] && P.fm !== "x" ? FAM[P.fm] : "") + "</small></b><i>" + ar(x.p) + " <small>(" + ar(x.t) + " ث)</small></i></div>"; }).join("") + "</div>";
+        '<div class="card">' + rows.map(function(x, i){ var P = data.players[x.u]; return '<div class="row"><b>' + ar(i + 1) + ". " + esc(P.n) + " <small>" + (FAM[P.fm] && P.fm !== "x" ? FAM[P.fm] : "") + "</small></b><i>" + ar(x.p) + " <small>من " + ar(L.reduce(function(s, c){ return s + ((data.cfg[c] || {}).q || 15) * 10; }, 0)) + " (" + ar(x.t) + " ث)</small></i></div>"; }).join("") + "</div>";
     }
   } else {
     var cnt = {}; ["f1","f2","f3","x",""].forEach(function(f){ cnt[f] = U.filter(function(u){ return (data.players[u].fm || "") === f; }).length; });
@@ -196,9 +275,9 @@ function draw(){
       '<h3>سجّلوا وملعبوش ولا جولة</h3><div class="ppl">' + U.filter(function(u){ return !played[u]; }).map(function(u){ return person(u, "no", FAM[data.players[u].fm] || ""); }).join("") + "</div>";
   }
   root.innerHTML = '<h1>متابعة المسابقة</h1>' +
-    '<div class="tabs"><button data-t="fam" class="' + (tab === "fam" ? "on" : "") + '">مين لعب</button><button data-t="rank" class="' + (tab === "rank" ? "on" : "") + '">الترتيب</button><button data-t="sum" class="' + (tab === "sum" ? "on" : "") + '">ملخّص</button></div>' +
+    '<div class="tabs t4"><button data-t="res" class="' + (tab === "res" ? "on" : "") + '">النتايج</button><button data-t="fam" class="' + (tab === "fam" ? "on" : "") + '">مين لعب</button><button data-t="rank" class="' + (tab === "rank" ? "on" : "") + '">الترتيب</button><button data-t="sum" class="' + (tab === "sum" ? "on" : "") + '">ملخّص</button></div>' +
     body + bossBox() + (document.body.classList.contains("emb") ? "" : '<p class="sub" style="text-align:center"><a href="./">رجوع لأبلكيشن الخدام</a></p>');
-  root.querySelectorAll(".sel button").forEach(function(b){ b.onclick = function(){ pick = b.dataset.k; draw(); }; });
+  root.querySelectorAll(".sel button").forEach(function(b){ b.onclick = function(){ if(b.dataset.r) rpick = b.dataset.r; else pick = b.dataset.k; draw(); }; });
   root.querySelectorAll(".tabs button").forEach(function(b){ b.onclick = function(){ tab = b.dataset.t; draw(); }; });
   wireBoss();
 }
