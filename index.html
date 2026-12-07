@@ -5619,7 +5619,7 @@ var CF=(function(){
   var syT=null,lastPub='';
   function sync(){clearTimeout(syT);syT=setTimeout(function(){if(!boss())return;var A=rows(),bt_=db().batch(),n=0;
     A.forEach(function(x){var b=x.b,u={},d=discOf(x);if((b.dsc||0)!==d)u.dsc=d;var dx=(b.w&&b.w!=='a'&&!d&&!b.x&&discDead(x))?1:0;if((b.dsx||0)!==dx)u.dsx=dx?1:firebase.firestore.FieldValue.delete();if((b.seat||'')!==x.seat)u.seat=x.seat;if(x.r.dep&&!b.dat){var t=datOf(b);if(t)u.dat=t;}if(Object.keys(u).length){bt_.update(ref(x.id),u);n++;}});
-    var ok=A.filter(function(x){return x.seat==='ok'}).length,w=A.filter(function(x){return x.seat==='wait'}).length,pub={left:Math.max(0,C.CAP-ok),wait:w};var js=JSON.stringify(pub);
+    var ok=A.filter(function(x){return x.seat==='ok'}).length,w=A.filter(function(x){return x.seat==='wait'}).length,lf=Math.max(0,C.CAP-ok),pub={left:lf<=0?0:(lf<=15?10:99)};var js=JSON.stringify(pub);
     if(js!==lastPub){lastPub=js;pub.at=Date.now();bt_.set(db().collection('confpub').doc('main'),pub);n++;}
     if(n)bt_.commit().catch(function(){lastPub='';});},400);}
   function stOf(x){var b=x.b,r=x.r;if(b.x)return 'x';if(!r.dep)return 'pend';if(x.seat==='wait')return 'wait';if(r.done)return 'done';if(r.late>0)return 'late';return 'ok';}
@@ -5672,7 +5672,7 @@ var CF=(function(){
   function confMsg(x){var b=x.b,r=x.r,f=String(b.n).split(' ')[0];var t='أهلاً '+f+' 👋\nتم تأكيد حجزك في '+C.TITLE+' ⛱️ ('+C.WHEN+') ✓\n';
     t+='حسابك: '+priceTxt(x)+'\nاستلمنا منك '+money(r.paid)+(r.done?' جنيه — كده خلّصت الدفع كله 🎉\n':' جنيه، وفاضل عليك '+money(r.left)+' جنيه.\n');
     if(!r.disc&&b.w&&b.w!=='a'&&!discDead(x))t+='ولما '+(b.wn?String(b.wn).split(' ')[0]:C.WO[b.w])+' يحجز (لحد '+CF.dm(CF.winEnd(b.at))+') ويدفع المقدم، هينزل '+ar(C.DISC[b.w])+' جنيه '+C.WD[b.w]+(b.plan==='cash'?' من الباقي':' من آخر قسط')+'.\n';
-    t+=x.seat==='wait'?'الكراسي الـ'+ar(C.CAP)+' اتملت قبل ما المقدم يوصل، فانت دلوقتي في قائمة الانتظار، وهنكلّمك أول ما كرسي يفضى.\n':'كرسيك في الأتوبيس اتثبّت 🚌\n';
+    t+=x.seat==='wait'?'الأماكن اتملت قبل ما المقدم يوصل، فانت دلوقتي في قائمة الانتظار، وهنكلّمك أول ما كرسي يفضى.\n':'كرسيك في الأتوبيس اتثبّت 🚌\n';
     var cn=cashNote(x);if(cn)t+=cn;else if(!r.done&&r.next){t+=r.next.pig?'وبعد كده تقدر تدفع أي مبلغ كل أحد لحد ٢٤ يناير (فاضل '+money(r.left)+' جنيه).\n':'القسط الجاي: '+money(r.next.a-(r.next.p||0))+' جنيه يوم الأحد '+CF.dm(r.next.d)+'.\n';}
     t+='تفاصيل حجزك ومواعيد أقساطك: '+plink(x.id);return t;}
   function itMsg(x,z,late){var b=x.b,r=x.r,f=String(b.n).split(' ')[0],left=z.a-(z.p||0);var t='أهلاً '+f+' 👋\n';
