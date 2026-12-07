@@ -132,13 +132,15 @@ function load(){
     db.collection("gcfg").doc("zseason").get(),
     db.collection("gplayers").get(),
     db.collection("zruns").get(),
-    db.collection("gpriv").get().catch(function(){ return null; })
+    db.collection("gpriv").get().catch(function(){ return null; }),
+    db.collection("zpen").get().catch(function(){ return null; })
   ]).then(function(r){
+    var pen = {}; if(r[4]) r[4].forEach(function(d){ pen[d.id] = d.data(); });
     var cfg = (r[0].exists && r[0].data().ch) || {}, players = {}, runs = {}, ph = {};
     r[1].forEach(function(d){ players[d.id] = d.data(); });
     r[2].forEach(function(d){ runs[d.id] = d.data(); });
     if(r[3]) r[3].forEach(function(d){ ph[d.id] = d.data().ph; });
-    data = { cfg:cfg, players:players, runs:runs, ph:ph, closed:{} };
+    data = { cfg:cfg, players:players, runs:runs, ph:ph, pen:pen, closed:{} };
     var now = Date.now();
     data.chs = Object.keys(cfg).filter(function(k){ return cfg[k].o && ms(cfg[k].o) <= now; })
       .sort(function(a, b){ return ms(cfg[a].o) - ms(cfg[b].o); });
@@ -165,6 +167,7 @@ function detail(u, ch){
   for(var n = 1; n <= q; n++){ var a = C.a[u + "_" + n], k = C.k[String(n)]; if(a) any = 1; if(a && k){ if(a.c === k.k) ok++; var s = pts(a, k.k); p += s.p; t += s.t; } }
   return any ? { p:p, t:t, ok:ok, q:q } : null;
 }
+function penOf(u){ var n = String((data.players[u] || {}).n || "").trim().split(/\s+/).filter(Boolean).length; return (data.pen[u] || n < 2) ? 10 : 0; }
 function famName(f){ return f && f !== "x" && FAM[f] ? FAM[f] : (f === "x" ? "من غير أسرة" : ""); }
 function resTab(U){
   var L = data.shut.slice(); if(!L.length) return '<div class="card">النتايج بتظهر بعد ما أول جولة تقفل.</div>';
@@ -211,7 +214,7 @@ function resTab(U){
   h += '<h3>درجات الكل</h3><div class="card">' + rows.map(function(x, i){
     var P = data.players[x.u], md = i < 3 ? " g" + (i + 1) : "";
     return '<div class="sc"><div class="top"><b><span class="medal' + md + '">' + ar(i + 1) + "</span>" + esc(P.n || "لاعب") + '</b><i>' + ar(x.p) + " من " + ar(max) + "</i></div>" +
-      '<div class="meta">' + ar(x.ok) + " صح من " + ar(q) + " — " + ar(x.t) + " ثانية" + (famName(P.fm) ? " — " + famName(P.fm) : "") + "</div>" +
+      '<div class="meta">' + ar(x.ok) + " صح من " + ar(q) + " — " + ar(x.t) + " ثانية" + (famName(P.fm) ? " — " + famName(P.fm) : "") + (ch !== "t" && penOf(x.u) ? ' — <span style="color:#ff9b8a">عليه خصم ١٠ في الإجمالي (الاسم)</span>' : "") + "</div>" +
       '<div class="t"><i style="width:' + Math.round(x.p / max * 100) + '%"></i></div></div>';
   }).join("") + "</div>";
   return sel + h;
@@ -260,10 +263,11 @@ function draw(){
     var L = data.shut.filter(function(ch){ return ch !== "t"; }); if(!L.length && data.shut.length) L = data.shut.slice();
     if(!L.length) body += '<h3>الترتيب الفردي</h3><div class="card">الترتيب بيظهر بعد ما أول جولة تقفل.</div>';
     else {
-      var rows = U.map(function(u){ var p = 0, t = 0, n = 0; L.forEach(function(ch){ var s = score(u, ch); if(s){ p += s.p; t += s.t; n++; } }); return { u:u, p:p, t:t, n:n }; })
+      var rows = U.map(function(u){ var p = 0, t = 0, n = 0; L.forEach(function(ch){ var s = score(u, ch); if(s){ p += s.p; t += s.t; n++; } }); var pn = (n && L.join() !== "t") ? penOf(u) : 0; return { u:u, p:p - pn, pn:pn, t:t, n:n }; })
         .filter(function(x){ return x.n; }).sort(function(a, b){ return b.p - a.p || a.t - b.t; });
       body += '<h3>الترتيب الفردي</h3><p class="sub">محسوب على ' + L.map(nm).join("، ") + ". التعادل بيتحسم بالوقت الأقل.</p>" +
-        '<div class="card">' + rows.map(function(x, i){ var P = data.players[x.u]; return '<div class="row"><b>' + ar(i + 1) + ". " + esc(P.n) + " <small>" + (FAM[P.fm] && P.fm !== "x" ? FAM[P.fm] : "") + "</small></b><i>" + ar(x.p) + " <small>من " + ar(L.reduce(function(s, c){ return s + ((data.cfg[c] || {}).q || 15) * 10; }, 0)) + " (" + ar(x.t) + " ث)</small></i></div>"; }).join("") + "</div>";
+        '<div class="card">' + rows.map(function(x, i){ var P = data.players[x.u]; return '<div class="row"><b>' + ar(i + 1) + ". " + esc(P.n) + " <small>" + (FAM[P.fm] && P.fm !== "x" ? FAM[P.fm] : "") + "</small></b><i>" + ar(x.p) + " <small>من " + ar(L.reduce(function(s, c){ return s + ((data.cfg[c] || {}).q || 15) * 10; }, 0)) + " (" + ar(x.t) + " ث)</small>" + (x.pn ? ' <small style="color:#ff9b8a">−' + ar(x.pn) + "</small>" : "") + "</i></div>"; }).join("") + "</div>" +
+        (rows.some(function(x){ return x.pn; }) ? '<p class="sub" style="color:#ff9b8a">−١٠ = خصم لأن الاسم كان مكتوب اسم أول بس.</p>' : "");
     }
   } else {
     var cnt = {}; ["f1","f2","f3","x",""].forEach(function(f){ cnt[f] = U.filter(function(u){ return (data.players[u].fm || "") === f; }).length; });
