@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14112a">
+<meta name="robots" content="noindex">
+<title>حجز اليوم الروحي والرياضي · اجتماع أبو سيفين للشباب</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Lalezar&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:#14112a;color:#f1eefc;font-family:'Readex Pro',system-ui,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 28px)}
+[hidden]{display:none!important}
+.wrap{max-width:460px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;justify-content:center;font:400 17px 'Lalezar',sans-serif;color:#c9b8ff;margin:2px 0 10px}
+.logo img{width:32px;height:32px;border-radius:50%}
+.hero{border-radius:22px;padding:18px 16px;background:linear-gradient(150deg,#0f8f83,#0b4d5a);margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"⛪⚽";position:absolute;left:12px;top:8px;font-size:46px;opacity:.9}
+.hero b{display:block;font:400 30px/1.15 'Lalezar',sans-serif;color:#fff}.hero span{display:block;font-size:13px;opacity:.92;margin-top:2px}
+.seats{display:inline-block;margin-top:8px;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:600}
+.card{background:#1d1838;border-radius:18px;padding:14px;margin-bottom:12px}
+.lb{display:block;font-size:13px;color:#a9a2c8;margin:12px 0 6px}.lb:first-child{margin-top:0}
+input{width:100%;background:#211c3d;border:1.5px solid #342c5c;border-radius:12px;padding:12px;font:16px 'Readex Pro',sans-serif;color:#fff;outline:none;-webkit-appearance:none;appearance:none}
+input:focus{border-color:#7a3df0}input.bad{border-color:#e0473f}
+.ltr{direction:ltr;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border:0;border-radius:12px;padding:10px 13px;background:#2a2450;color:#e6e0ff;font:600 14px 'Readex Pro',sans-serif;cursor:pointer}.chips button.on{background:#7a3df0;color:#fff}
+.hint{font-size:12.5px;color:#7be0ab;margin-top:7px;line-height:1.6}.hint.mu{color:#8f88b3}
+.pl{width:100%;display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid #2f2852;background:#1d1838;color:#f1eefc;border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;cursor:pointer}
+.pl b{display:block;font-size:15px}.pl small{display:block;font-size:12px;color:#a9a2c8;line-height:1.5;margin-top:2px}.pl .pr{margin-inline-start:auto;font:400 22px 'Lalezar',sans-serif;color:#f3c96b;white-space:nowrap}.pl .pr s{font-size:14px;color:#8f88b3;margin-inline-end:4px}
+.pl.on{border-color:#f3c96b;background:#262046;box-shadow:0 0 0 3px rgba(243,201,107,.15)}
+.btn{display:block;width:100%;border:0;text-align:center;background:#f3c96b;color:#2a1660;border-radius:14px;padding:14px;font:700 16px 'Readex Pro',sans-serif;margin-top:12px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.5}.btn.alt{background:#2a2450;color:#e6e0ff}.btn.wa{background:#25c26a;color:#062a17}
+.err{color:#ff8a80;font-size:13.5px;margin-top:10px;min-height:1em;text-align:center}
+.sum .r{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.sum .r.g{color:#7be0ab}.sum .r.t{border-top:1.5px dashed #3a3366;margin-top:6px;padding-top:9px;font-weight:700;font-size:16px}
+.sc{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #2a2450;font-size:14px}.sc:last-child{border-bottom:0}
+.sc i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#2a2450;color:#ddd6ff;flex:none}
+.sc span{flex:1;min-width:0}.sc small{display:block;font-size:11.5px;color:#a9a2c8}.sc b{font:400 19px 'Lalezar',sans-serif}
+.sc.ok i{background:#2fb675;color:#fff}.sc.late i{background:#e0473f;color:#fff}.sc.late small{color:#ff9aa9}.sc.nx{background:rgba(243,201,107,.1);border-radius:12px}
+.pay{background:#2a2140;border:1.5px solid #f3c96b;border-radius:16px;padding:14px}.pay b{display:block;font-size:15px;line-height:1.5}
+.num{display:flex;align-items:center;gap:8px;margin-top:8px}.num span{font:400 28px 'Lalezar',sans-serif;color:#fff;direction:ltr;letter-spacing:1px}.num button{border:0;border-radius:10px;background:#f3c96b;color:#2a1660;font:700 13px 'Readex Pro',sans-serif;padding:7px 12px;cursor:pointer}
+.pay p{margin:6px 0 0;font-size:12.5px;color:#c9c2e6;line-height:1.7}
+.up{display:block;border:2px dashed #4a4470;border-radius:14px;padding:14px;text-align:center;color:#c9c2e6;font-size:14px;margin-top:12px;cursor:pointer}
+.up img{max-width:100%;max-height:220px;border-radius:10px;display:block;margin:0 auto 8px}
+.st{display:inline-block;font-size:12.5px;border-radius:999px;padding:4px 12px;font-weight:700}.st.w{background:#3a2c1a;color:#f6c77f}.st.g{background:#16392b;color:#7be0ab}.st.r{background:#43242a;color:#ff9aa9}.st.b{background:#1f2f4f;color:#a3c6f2}
+.bar{height:10px;border-radius:8px;background:#2a2450;overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;background:#2fb675}
+.ok{text-align:center;padding:4px 0 8px}.ok .big{font-size:46px}.ok b{display:block;font:400 28px 'Lalezar',sans-serif;color:#fff;margin:2px 0 6px}
+.cmp{font-size:13px;color:#c9c2e6;line-height:1.7}
+.foot{text-align:center;color:#6f6894;font-size:12px;margin-top:18px}
+.radio{display:flex;flex-direction:column;gap:7px}.radio button{border:1.5px solid #2f2852;background:#211c3d;color:#f1eefc;border-radius:12px;padding:11px 12px;text-align:start;font:600 14px 'Readex Pro',sans-serif;cursor:pointer}.radio button small{display:block;font-weight:400;color:#a9a2c8;font-size:12px;margin-top:2px}.radio button.on{border-color:#7a3df0;background:#2a2152}
+.hero::after{font-size:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="icon-192.png" alt="">اجتماع أبو سيفين للشباب</div>
+  <div class="hero"><b>يوم روحي ورياضي</b><span>السبت ١٢ ديسمبر · دير الملاك بمصر القديمة</span><span>التحرك من الكنيسة ١٠ الصبح · الرجوع ٦ مساءً</span><span class="seats">الأماكن محدودة · احجز مكانك</span></div>
+  <div id="app"></div>
+  <p class="foot">لو عندك أي سؤال كلّم أبانوب</p>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ===== spiritual & sports day booking core (shared by d.html and the app) ===== */
+var DY=(function(){
+  var C={TITLE:'اليوم الروحي والرياضي',WHEN:'السبت ١٢ ديسمبر · دير الملاك بمصر القديمة',DAY:'2026-12-12',PAYTO:'01201346441',
+    PRICE:{s:50,w:100},K:{s:'طالب',w:'شغال'}};
+  var AD='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]});}
+  function money(n){n=Math.round(n||0);var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'٬');return (n<0?'−':'')+ar(s);}
+  function ms(v){if(!v)return 0;if(typeof v==='number')return v;if(v.toMillis)return v.toMillis();if(v.seconds)return v.seconds*1000;return +new Date(v)||0;}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function today(){return iso(new Date());}
+  function closed(){return today()>C.DAY;}
+  function intl(x){x=String(x||'').replace(/\D/g,'');return /^0\d{10}$/.test(x)?'2'+x:x;}
+  function calc(b){var total=C.PRICE[b.k==='w'?'w':'s'],paid=0;(b.pays||[]).forEach(function(p){paid+=+p.a||0});return {total:total,paid:paid,left:Math.max(0,total-paid),done:paid>=total};}
+  function norm(t){return String(t||'').replace(/[أإآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim();}
+  return {C:C,ar:ar,money:money,ms:ms,today:today,closed:closed,intl:intl,calc:calc,norm:norm};
+})();
+
+</script>
+<script>
+(function(){
+  var CFG={"apiKey": "AIzaSyCI2Joji2q_SrU1-TtRBEc1ZhgtbQNz95E", "authDomain": "abu-sefein-youth.firebaseapp.com", "projectId": "abu-sefein-youth", "storageBucket": "abu-sefein-youth.firebasestorage.app", "messagingSenderId": "884482612914", "appId": "1:884482612914:web:c5ec6c6eafacb26f7933ab"};
+  var Y=DY,ar=Y.ar,money=Y.money;
+  function $(i){return document.getElementById(i)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function bt(c,x,f){var b=el('button',c,x);b.type='button';if(f)b.addEventListener('click',f);return b;}
+  function en(v){return String(v||'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)});}
+  var db=null;try{firebase.initializeApp(CFG);db=firebase.firestore();}catch(e){}
+  var app=$('app'),QS=new URLSearchParams(location.search),tok=QS.get('t')||'',BY=QS.get('by')==='1';
+  function copy(t,ok){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert(ok||'اتنسخ ✓')},function(){prompt('انسخ:',t)});return;}}catch(e){}prompt('انسخ:',t);}
+  function myLink(id){return location.origin+location.pathname+'?t='+id;}
+  var F={n:'',ph:'',k:''};
+  function drawForm(){app.textContent='';
+    var prev=null;if(!BY){try{prev=localStorage.getItem('day_t');}catch(e){}}
+    if(BY)app.appendChild(el('div','card cmp','✍️ بتحجز لحد تاني: اكتب بياناته هو.'));
+    if(prev){var pc=el('div','card');pc.appendChild(el('div','cmp','انت حجزت قبل كده من الموبايل ده.'));var a=el('a','btn alt','افتح حجزي ‹');a.href='?t='+prev;pc.appendChild(a);app.appendChild(pc);}
+    if(Y.closed()){var cl=el('div','card');cl.appendChild(el('div','cmp','الحجز قفل. لو محتاج حاجة كلّم أبانوب.'));app.appendChild(cl);return;}
+    var c=el('div','card');
+    c.appendChild(el('label','lb','اسمك بالكامل'));var n=el('input');n.id='f-n';n.value=F.n;n.maxLength=60;n.placeholder='الاسم التلاتي';n.autocomplete='name';c.appendChild(n);
+    c.appendChild(el('label','lb','رقم موبايلك'));var p=el('input','ltr');p.id='f-ph';p.value=F.ph;p.inputMode='tel';p.placeholder='01xxxxxxxxx';p.maxLength=14;c.appendChild(p);
+    c.appendChild(el('label','lb','انت'));var kc=el('div','chips');[['s','🎓 طالب · '+ar(Y.C.PRICE.s)+' جنيه'],['w','💼 شغال · '+ar(Y.C.PRICE.w)+' جنيه']].forEach(function(x){kc.appendChild(bt(F.k===x[0]?'on':'',x[1],function(){F.n=n.value;F.ph=p.value;F.k=x[0];drawForm();}));});c.appendChild(kc);
+    if(F.k){var s=el('div','sum');s.style.marginTop='12px';var r=el('div','r t');r.appendChild(el('span',null,'الاشتراك'));r.appendChild(el('span',null,money(Y.C.PRICE[F.k])+' جنيه'));s.appendChild(r);c.appendChild(s);
+      c.appendChild(el('div','hint mu','بتحوّله إنستاباي بعد ما تحجز، والحجز بيتأكد لما أبانوب يراجع التحويل.'));}
+    var er=el('div','err');c.appendChild(er);
+    var go=bt('btn','✓ احجز',function(){F.n=n.value.trim().replace(/\s+/g,' ');F.ph=en(p.value).replace(/\D/g,'');
+      if(F.n.split(' ').length<2){er.textContent='اكتب اسمك التلاتي';n.classList.add('bad');n.focus();return;}
+      if(!/^01[0125]\d{8}$/.test(F.ph)){er.textContent='رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١';p.classList.add('bad');p.focus();return;}
+      if(!F.k){er.textContent='اختار طالب ولا شغال';return;}if(!db){er.textContent='مفيش اتصال — جرّب تاني';return;}
+      go.disabled=true;go.textContent='لحظة…';var id=rid(),o={n:F.n,ph:F.ph,k:F.k,at:firebase.firestore.FieldValue.serverTimestamp(),v:1};
+      db.collection('dayb').doc(id).set(o).then(function(){if(!BY){try{localStorage.setItem('day_t',id);}catch(e){}}location.replace('?t='+id+'&new=1'+(BY?'&by=1':''));},function(){go.disabled=false;go.textContent='✓ احجز';er.textContent='محصلش — اتأكد من النت وجرّب تاني';});});
+    c.appendChild(go);app.appendChild(c);}
+  function rid(){var a='abcdefghijkmnpqrstuvwxyz23456789',s='',r=new Uint8Array(22);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256;return x}}).getRandomValues(r);for(var i=0;i<r.length;i++)s+=a[r[i]%a.length];return s;}
+  function view(){app.textContent='';app.appendChild(el('div','card cmp','لحظة…'));if(!db){app.textContent='';app.appendChild(el('div','card cmp','مفيش اتصال — جرّب تاني'));return;}
+    db.collection('dayb').doc(tok).onSnapshot(function(d){if(!d.exists){app.textContent='';app.appendChild(el('div','card cmp','اللينك ده مش موجود. اتأكد إنك فاتح اللينك كله زي ما اتبعتلك.'));return;}drawView(d.data());},function(){app.textContent='';app.appendChild(el('div','card cmp','مقدرناش نفتح الحجز — جرّب تاني'));});}
+  function drawView(b){app.textContent='';var r=Y.calc(b),isNew=/[?&]new=1/.test(location.search),first=String(b.n).split(' ')[0];
+    if(BY){var bc=el('div','card');bc.appendChild(el('div','cmp',isNew?'✓ اتسجّل حجز «'+b.n+'». ابعتله لينك حجزه:':'حجز «'+b.n+'» — ابعتله لينك حجزه:'));
+      var wl=el('a','btn wa','📲 ابعت اللينك لـ'+first+' على واتساب');wl.href='https://wa.me/'+Y.intl(b.ph)+'?text='+encodeURIComponent('أهلاً '+first+' 👋\nحجزك في '+Y.C.TITLE+' ('+Y.C.WHEN+') اتسجّل ✓\nمن اللينك ده تتابع حجزك:\n'+myLink(tok));wl.target='_blank';wl.rel='noopener';bc.appendChild(wl);
+      bc.appendChild(bt('btn alt','🔗 انسخ لينكه',function(){copy(myLink(tok),'اتنسخ اللينك ✓');}));var nb=el('a','btn alt','➕ احجز لحد تاني');nb.href='?by=1';bc.appendChild(nb);app.appendChild(bc);}
+    if(b.x){var cx=el('div','card');cx.appendChild(el('div','ok')).appendChild(el('b',null,'الحجز ده اتلغى'));cx.appendChild(el('div','cmp','لو ده غلط كلّم أبانوب.'));app.appendChild(cx);return;}
+    var top=el('div','card'),ok=el('div','ok');if(isNew&&!BY){ok.appendChild(el('div','big','🎉'));ok.appendChild(el('b',null,'اتسجّلت يا '+first+'!'));}else ok.appendChild(el('b',null,b.n));
+    var st=r.done?['g','✓ حجزك اتأكد']:(r.paid>0?['w','⏳ دفعت جزء — فاضل '+money(r.left)]:['w','⏳ مستني التحويل']);ok.appendChild(el('span','st '+st[0],st[1]));top.appendChild(ok);
+    top.appendChild(el('div','cmp',Y.C.K[b.k==='w'?'w':'s']+' · الاشتراك '+money(r.total)+' جنيه'));
+    if(r.done)top.appendChild(el('div','hint','نشوفك السبت ١٢ ديسمبر ١٠ الصبح عند الكنيسة 🚌'));
+    app.appendChild(top);
+    if(!r.done){var pc=el('div','pay');pc.appendChild(el('b',null,'حوّل '+money(r.left)+' جنيه إنستاباي عشان حجزك يتأكد'));
+      var nm=el('div','num');nm.appendChild(el('span',null,Y.C.PAYTO));nm.appendChild(bt('','انسخ',function(){copy(Y.C.PAYTO,'اتنسخ الرقم ✓');}));pc.appendChild(nm);
+      pc.appendChild(el('p',null,'حوّل على الرقم ده إنستاباي، وارفع صورة التحويل هنا. الحجز بيتأكد لما أبانوب يراجع التحويل، ويبعتلك رسالة.'));
+      if(!BY){var up=el('label','up');var fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;up.appendChild(fi);
+        if(b.shot){var im=el('img');im.src=b.shot;up.appendChild(im);up.appendChild(document.createTextNode('✓ صورة التحويل اتبعتت — دوس تغيّرها'));}else up.appendChild(document.createTextNode('📷 حوّلت؟ ارفع صورة التحويل هنا'));
+        fi.addEventListener('change',function(){var f=fi.files&&fi.files[0];if(!f)return;up.lastChild.textContent='لحظة…';shrink(f).then(function(u){return db.collection('dayb').doc(tok).update({shot:u,sat:firebase.firestore.FieldValue.serverTimestamp()});}).then(function(){},function(){alert('الصورة مااتبعتتش — جرّب تاني');drawView(b);});});
+        pc.appendChild(up);}
+      var w=el('div','card');w.style.padding='0';w.style.background='none';w.appendChild(pc);app.appendChild(w);}
+    if(BY)return;
+    var lk=el('div','card');lk.appendChild(el('div','cmp',isNew?'🔖 احفظ اللينك ده — منه تتابع حجزك في أي وقت.':'ده لينك حجزك.'));
+    lk.appendChild(bt('btn alt','🔗 انسخ لينك حجزي',function(){copy(myLink(tok),'اتنسخ اللينك ✓ احفظه عندك');}));
+    var wa=el('a','btn wa','📲 ابعته لنفسك على واتساب');wa.href='https://wa.me/?text='+encodeURIComponent('حجزي في '+Y.C.TITLE+' ⛪⚽\n'+myLink(tok));wa.target='_blank';wa.rel='noopener';lk.appendChild(wa);app.appendChild(lk);}
+  function shrink(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var M=900,w=im.width,h=im.height,s=Math.min(1,M/Math.max(w,h));var cv=document.createElement('canvas');cv.width=Math.round(w*s);cv.height=Math.round(h*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);var q=.7,u=cv.toDataURL('image/jpeg',q);while(u.length>380000&&q>.3){q-=.1;u=cv.toDataURL('image/jpeg',q);}res(u);};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+  if(tok)view();else drawForm();
+})();
+</script>
+</body>
+</html>

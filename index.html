@@ -288,6 +288,7 @@ h2{font-size:1.45rem;font-weight:700}
 
 /* more */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bk-tiles{margin-bottom:14px}.bk-tiles .tile{position:relative;min-height:64px;border-radius:18px}
 .tile{font:inherit;font-family:var(--display);font-weight:500;font-size:1rem;color:var(--fg);background:var(--card);border:0;border-radius:999px;padding:16px 18px 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:start;min-height:72px}
 .tile:hover{background:var(--card-2)}
 .tile:focus-visible,.back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -1901,7 +1902,7 @@ body.ps-open{overflow:hidden}body.ps-open .tabs{display:none!important}
   <div class="panel" role="tabpanel" id="p-more" aria-labelledby="tab-more" hidden>
     <section class="section">
       <h2>المزيد</h2>
-      <div class="tiles"><button class="tile" type="button" data-go="users" id="tile-users"><span>الخدام والصلاحيات</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></span></button><button class="tile" type="button" data-go="ideas"><span>اقتراحات جديدة</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span></button><button class="tile" type="button" data-go="team"><span>الخدام</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.4-.3 4.4 1.2 5 4.3"/></svg></span></button><button class="tile" type="button" data-go="exp"><span>المصاريف</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span></button><button class="tile" type="button" data-go="fam"><span>الأسر</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="13" r="2.2"/><path d="M8.5 20c.5-2.2 1.8-3.4 3.5-3.4s3 1.2 3.5 3.4"/></svg></span></button><button class="tile" type="button" data-go="mins"><span>محاضر الاجتماعات</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span></button><button class="tile" type="button" data-go="arch"><span>الأرشيف</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1.2"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/></svg></span></button><button class="tile" type="button" id="t-xl" hidden><span>تصدير إكسل</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.5h16M10 4v16"/></svg></span></button><button class="tile" type="button" data-go="log" hidden><span>سجل النشاط</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span></button><button class="tile" type="button" data-go="zm"><span>🏆 مسابقة زكريا</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 12v4M9 20h6M10 16h4v4h-4z"/></svg></span></button><button class="tile" type="button" data-go="conf" hidden><span>⛱️ مؤتمر إسكندرية</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v8"/><path d="M8 21h8"/></svg></span></button><button class="tile" type="button" data-go="jreq" hidden><span>طلبات الأسر</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M17 8v6M14 11h6"/></svg></span></button><button class="tile ds-tile" type="button" data-go="dash"><span>الإحصائيات</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span></button></div>
+      <div class="tiles"><button class="tile" type="button" data-go="users" id="tile-users"><span>الخدام والصلاحيات</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></span></button><button class="tile" type="button" data-go="ideas"><span>اقتراحات جديدة</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span></button><button class="tile" type="button" data-go="team"><span>الخدام</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.4-.3 4.4 1.2 5 4.3"/></svg></span></button><button class="tile" type="button" data-go="exp"><span>المصاريف</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span></button><button class="tile" type="button" data-go="fam"><span>الأسر</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="13" r="2.2"/><path d="M8.5 20c.5-2.2 1.8-3.4 3.5-3.4s3 1.2 3.5 3.4"/></svg></span></button><button class="tile" type="button" data-go="mins"><span>محاضر الاجتماعات</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span></button><button class="tile" type="button" data-go="arch"><span>الأرشيف</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1.2"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/></svg></span></button><button class="tile" type="button" id="t-xl" hidden><span>تصدير إكسل</span><span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.5h16M10 4v16"/></svg></span></button><button class="tile" type="button" data-go="log" hidden><span>سجل النشاط</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span></button><button class="tile" type="button" data-go="zm"><span>🏆 مسابقة زكريا</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 12v4M9 20h6M10 16h4v4h-4z"/></svg></span></button><button class="tile" type="button" data-go="jreq" hidden><span>طلبات الأسر</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M17 8v6M14 11h6"/></svg></span></button><button class="tile ds-tile" type="button" data-go="dash"><span>الإحصائيات</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span></button></div>
     </section>
   </div>
   <div class="panel" role="tabpanel" id="p-jreq" aria-label="طلبات الأسر" hidden>
@@ -1929,11 +1930,19 @@ body.ps-open{overflow:hidden}body.ps-open .tabs{display:none!important}
     </section>
   </div>
   <div class="panel" role="tabpanel" id="p-conf" aria-label="مؤتمر إسكندرية" hidden>
-    <button class="back" type="button" data-go="more"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span>المزيد</span></button>
+    <button class="back" type="button" data-go="activities"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span>الأنشطة</span></button>
     <section class="section">
       <h2>⛱️ مؤتمر إسكندرية</h2>
       <p class="ar-lead">الحجوزات والأقساط. الصفحة دي بتظهرلك انت بس.</p>
       <div id="cf-root" class="cf"></div>
+    </section>
+  </div>
+  <div class="panel" role="tabpanel" id="p-sday" aria-label="اليوم الروحي والرياضي" hidden>
+    <button class="back" type="button" data-go="activities"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span>الأنشطة</span></button>
+    <section class="section">
+      <h2>⛪⚽ اليوم الروحي والرياضي</h2>
+      <p class="ar-lead">السبت ١٢ ديسمبر · دير الملاك بمصر القديمة. الحجوزات والتحويلات — الصفحة دي بتظهرلك انت بس.</p>
+      <div id="dy-root" class="cf"></div>
     </section>
   </div>
   <div class="panel" role="tabpanel" id="p-arch" aria-label="الأرشيف" hidden>
@@ -1954,6 +1963,7 @@ body.ps-open{overflow:hidden}body.ps-open .tabs{display:none!important}
   <div class="panel" role="tabpanel" id="p-activities" aria-labelledby="tab-activities" hidden>
     <section class="section">
       <h2>الأنشطة</h2>
+      <div class="tiles bk-tiles"><button class="tile" type="button" data-go="sday" hidden><span>⛪⚽ اليوم الروحي والرياضي</span><span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span></button><button class="tile" type="button" data-go="conf" hidden><span>⛱️ مؤتمر إسكندرية</span><span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v8"/><path d="M8 21h8"/></svg></span></button></div>
       <div class="ac" id="ac-root"></div>
     </section>
   </div>
@@ -2321,7 +2331,7 @@ window.PS={state:{},ro:false,subs:[]};
 onReady(function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var panels=[].slice.call(document.querySelectorAll('.panel'));
-  var sub={ideas:1,dash:1,team:1,fam:1,exp:1,users:1,profile:1,mins:1,jreq:1,arch:1,log:1,conf:1,zm:1};var parent={day:'program',trip:'activities'};PS.navOf={};
+  var sub={ideas:1,dash:1,team:1,fam:1,exp:1,users:1,profile:1,mins:1,jreq:1,arch:1,log:1,zm:1};var parent={day:'program',trip:'activities',conf:'activities',sday:'activities'};PS.navOf={};
   function show(k,user){
     if(!document.getElementById('p-'+k))k='program';
     var nav=sub[k]?'more':(PS.navOf[k]||parent[k]||k);
@@ -5739,6 +5749,113 @@ var CF=(function(){
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-go="conf"]');if(t)setTimeout(render,40);});
   var pan=$('p-conf');if(pan)new MutationObserver(function(){if(!pan.hidden)render();}).observe(pan,{attributes:true,attributeFilter:['hidden']});
   setTimeout(function(){tile();start();},800);
+})();
+
+</script>
+<script>
+/* ===== spiritual & sports day booking core (shared by d.html and the app) ===== */
+var DY=(function(){
+  var C={TITLE:'اليوم الروحي والرياضي',WHEN:'السبت ١٢ ديسمبر · دير الملاك بمصر القديمة',DAY:'2026-12-12',PAYTO:'01201346441',
+    PRICE:{s:50,w:100},K:{s:'طالب',w:'شغال'}};
+  var AD='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]});}
+  function money(n){n=Math.round(n||0);var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'٬');return (n<0?'−':'')+ar(s);}
+  function ms(v){if(!v)return 0;if(typeof v==='number')return v;if(v.toMillis)return v.toMillis();if(v.seconds)return v.seconds*1000;return +new Date(v)||0;}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function today(){return iso(new Date());}
+  function closed(){return today()>C.DAY;}
+  function intl(x){x=String(x||'').replace(/\D/g,'');return /^0\d{10}$/.test(x)?'2'+x:x;}
+  function calc(b){var total=C.PRICE[b.k==='w'?'w':'s'],paid=0;(b.pays||[]).forEach(function(p){paid+=+p.a||0});return {total:total,paid:paid,left:Math.max(0,total-paid),done:paid>=total};}
+  function norm(t){return String(t||'').replace(/[أإآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim();}
+  return {C:C,ar:ar,money:money,ms:ms,today:today,closed:closed,intl:intl,calc:calc,norm:norm};
+})();
+
+</script>
+<script>
+(function(){
+  // ================= spiritual & sports day bookings (owner only) — reuses the conference page styles (cf-*)
+  var C=DY.C,ar=DY.ar,money=DY.money;
+  function $(i){return document.getElementById(i)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function bt(c,x,f){var b=el('button',c,x);b.type='button';if(f)b.addEventListener('click',f);return b;}
+  function note(t){if(window.PS&&PS.note)PS.note(t);}
+  function OWN(){return String(window.FB_OWNER||'').toLowerCase();}
+  function me(){try{var u=firebase.auth().currentUser;return u&&u.email?u.email.toLowerCase():'';}catch(e){return '';}}
+  function boss(){return !!me()&&me()===OWN();}
+  var URL_='https://abu-sefein-servants.github.io/app/d.html';
+  function plink(id){return URL_+'?t='+id;}
+  var D={},started=false,seg='all',q='',payM='i';
+  function db(){return firebase.firestore();}
+  function ref(id){return db().collection('dayb').doc(id);}
+  function seen(){try{return +localStorage.getItem('dy_seen')||0}catch(e){return 0}}
+  function setSeen(){try{localStorage.setItem('dy_seen',String(Date.now()))}catch(e){}}
+  function fresh(){var sn=seen();return Object.keys(D).filter(function(id){var b=D[id];return !b.x&&(DY.ms(b.at)>sn||DY.ms(b.sat)>sn);}).length;}
+  function badge(){var n=boss()?fresh():0,t=document.querySelector('.tile[data-go="sday"]');if(t){t.hidden=!boss();var bb=t.querySelector('.cf-tb');if(!bb){bb=el('i','cf-tb');t.appendChild(bb);}bb.textContent=ar(n);bb.hidden=!n;}}
+  function start(){if(started||!boss()||!window.firebase)return;started=true;var first=true;
+    db().collection('dayb').onSnapshot(function(s){var o={};s.forEach(function(d){o[d.id]=d.data();});
+      if(!first)Object.keys(o).forEach(function(id){var n=o[id],p=D[id];if(!p&&n&&!n.x)note('⛪ حجز جديد لليوم الروحي: '+n.n);else if(p&&n&&n.shot&&DY.ms(n.sat)!==DY.ms(p.sat))note('📷 '+n.n+' بعت صورة تحويل');});
+      first=false;D=o;badge();render();if(PS.sheet&&PS.sheet.key()&&/^dy/.test(PS.sheet.key()))PS.sheet.redraw();},function(){});}
+  try{firebase.auth().onAuthStateChanged(function(){badge();start();});}catch(e){}
+  function rows(){return Object.keys(D).map(function(id){var b=D[id];return {id:id,b:b,r:DY.calc(b)};});}
+  function stOf(x){if(x.b.x)return 'x';return x.r.done?'ok':'pend';}
+  function needCs(x){return !x.b.x&&x.r.done&&!x.b.cs&&!!x.b.ph;}
+  function dupsOf(id){var b=D[id];if(!b)return [];var ph=String(b.ph||'').replace(/\D/g,''),nn=DY.norm(b.n);return Object.keys(D).filter(function(z){if(z===id)return false;var o=D[z];return (ph.length>=10&&String(o.ph||'').replace(/\D/g,'')===ph)||DY.norm(o.n)===nn;});}
+  function ago(t){if(!t)return '';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'النهاردة':d===1?'امبارح':'من '+ar(d)+' أيام';}
+  function copy(t){var ok=function(){note('اتنسخ ✓');};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){prompt('انسخ:',t)});return;}}catch(e){}prompt('انسخ:',t);}
+  function confMsg(x){var f=String(x.b.n).split(' ')[0];return 'أهلاً '+f+' 👋\nتم تأكيد حجزك في '+C.TITLE+' ✓\n'+C.WHEN+'\nالتحرك من الكنيسة ١٠ الصبح، والرجوع ٦ مساءً إن شاء الله.\nاستلمنا منك '+money(x.r.paid)+' جنيه.\nتفاصيل حجزك: '+plink(x.id);}
+  function remMsg(x){var f=String(x.b.n).split(' ')[0];return 'أهلاً '+f+' 👋\nحجزك في '+C.TITLE+' ('+C.WHEN+') لسه مستني التحويل: '+money(x.r.left)+' جنيه إنستاباي على '+C.PAYTO+'.\nبعد ما تحوّل ارفع صورة التحويل من لينك حجزك: '+plink(x.id);}
+  function waLink(x,msg,cls,txt,mark){var w=el('a',cls,txt);w.href='https://wa.me/'+DY.intl(x.b.ph)+'?text='+encodeURIComponent(msg);w.target='_blank';w.rel='noopener';if(mark)w.addEventListener('click',function(){var u={};u[mark]=Date.now();ref(x.id).update(u).catch(function(){});});return w;}
+  function render(){badge();var root=$('dy-root');if(!root)return;if(!boss()){root.textContent='';return;}var pan=$('p-sday');if(pan&&pan.hidden)return;
+    var A=rows(),act=A.filter(function(x){return !x.b.x}),sn0=seen();setTimeout(function(){setSeen();badge();},1500);root.textContent='';
+    var lk=el('div','cf-link');lk.style.background='linear-gradient(150deg,#0f8f83,#0b4d5a)';var lt=el('div');lt.appendChild(el('b',null,'🔗 لينك الحجز'));lt.appendChild(el('small',null,'ابعته على جروب الشباب'));lk.appendChild(lt);
+    lk.appendChild(bt('cf-mini','انسخ',function(){copy(URL_);}));var sh=el('a','cf-mini wa','واتساب');sh.href='https://wa.me/?text='+encodeURIComponent('⛪⚽ '+C.TITLE+'\n'+C.WHEN+'\nالتحرك من الكنيسة ١٠ الصبح والرجوع ٦ مساءً\nالاشتراك: طلبة '+ar(C.PRICE.s)+' جنيه · شغالين '+ar(C.PRICE.w)+' جنيه\nاحجز من هنا:\n'+URL_);sh.target='_blank';sh.rel='noopener';lk.appendChild(sh);root.appendChild(lk);
+    var mb=el('a','cf-full alt','➕ احجز لحد بنفسك');mb.href=URL_+'?by=1';mb.target='_blank';mb.rel='noopener';root.appendChild(mb);
+    var paid=act.filter(function(x){return x.r.done}),pend=act.filter(function(x){return !x.r.done}),got=0,cm={c:0,i:0},stu=act.filter(function(x){return x.b.k!=='w'}).length;
+    act.forEach(function(x){got+=x.r.paid;(x.b.pays||[]).forEach(function(p){if(cm[p.m]!=null)cm[p.m]+=+p.a||0;});});
+    var k=el('div','cf-k');[[act.length,'حجزوا',''],[paid.length,'اتأكدوا (دفعوا)','g'],[pend.length,'مستنيين التحويل','y'],[money(got),'جنيه اتجمعوا','']].forEach(function(z){var d=el('div',z[2]);d.appendChild(el('b',null,typeof z[0]==='number'?ar(z[0]):z[0]));d.appendChild(el('span',null,z[1]));k.appendChild(d);});root.appendChild(k);
+    root.appendChild(el('p','cf-wait','🎓 '+ar(stu)+' طالب · 💼 '+ar(act.length-stu)+' شغال · 💵 كاش '+money(cm.c)+' · 📱 إنستاباي '+money(cm.i)));
+    var S=[['all','الكل',act.length],['pend','مستني التحويل',pend.length],['ok','اتأكدوا',paid.length],['cs','مستنيين رسالة التأكيد',act.filter(needCs).length],['x','ملغي',A.length-act.length]];
+    var sg=el('div','cf-seg');S.forEach(function(z){if(!z[2]&&z[0]!=='all'&&z[0]!==seg)return;sg.appendChild(bt(seg===z[0]?'on':'',z[1]+' '+ar(z[2]),function(){seg=z[0];render();}));});root.appendChild(sg);
+    var qi=el('input','cf-q');qi.type='search';qi.placeholder='دوّر بالاسم أو الموبايل';qi.value=q;qi.addEventListener('input',function(){q=qi.value;drawList();});root.appendChild(qi);
+    var lb=el('div');root.appendChild(lb);
+    function drawList(){lb.textContent='';var nq=DY.norm(q),dq=q.replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/\D/g,'');
+      var V=A.filter(function(x){var s=stOf(x);if(seg==='all'&&s==='x')return false;if(seg==='pend'&&s!=='pend')return false;if(seg==='ok'&&s!=='ok')return false;if(seg==='x'&&s!=='x')return false;if(seg==='cs'&&!needCs(x))return false;
+        if(nq&&DY.norm(x.b.n).indexOf(nq)<0&&!(dq.length>=3&&String(x.b.ph||'').indexOf(dq)>-1))return false;return true;});
+      var o={pend:0,ok:1,x:2};V.sort(function(a,b){return (o[stOf(a)]-o[stOf(b)])||((b.b.shot?1:0)-(a.b.shot?1:0))||String(a.b.n).localeCompare(String(b.b.n),'ar')});
+      if(seg==='cs'&&V.length)lb.appendChild(el('p','cf-hint','دوس على كل واحد وابعتله رسالة التأكيد من الزرار الأخضر.'));
+      if(!V.length)lb.appendChild(el('p','cf-empty',act.length?'مفيش حد هنا.':'لسه محدش حجز. ابعت اللينك اللي فوق على جروب الشباب.'));
+      V.forEach(function(x){var b=x.b,s=stOf(x),isNew=!b.x&&(DY.ms(b.at)>sn0||DY.ms(b.sat)>sn0);var it=bt('cf-it cf-s-'+(s==='ok'?'done':s)+(isNew?' cf-new':''),null,function(){openCard(x.id);});
+        it.appendChild(el('span','cf-av '+(b.k==='w'?'g':''),String(b.n||'?').trim().charAt(0)));var mm=el('span','cf-mm');mm.appendChild(el('b',null,b.n));
+        var sub=[C.K[b.k==='w'?'w':'s']+' · '+money(x.r.total)];if(s==='pend')sub.push('حجز '+ago(DY.ms(b.at))+(b.shot?' · بعت صورة تحويل 📷':''));if(dupsOf(x.id).length)sub.push('⚠️ مكرر؟');if(needCs(x))sub.push('📲 لسه مااتبعتلوش تأكيد');
+        mm.appendChild(el('small',null,sub.join(' · ')));it.appendChild(mm);
+        var tg=s==='pend'?['o',b.shot?'أكّد التحويل 📷':'مستني التحويل']:s==='x'?['x','ملغي']:['g','✓ اتأكد'];it.appendChild(el('span','cf-tg '+tg[0],tg[1]));lb.appendChild(it);});}
+    drawList();}
+  function lightbox(src){var ov=el('div','cf-ov');var im=el('img');im.src=src;ov.appendChild(im);ov.appendChild(bt('cf-ov-x','✕',null));ov.appendChild(el('div','cf-ov-t','دوس في أي حتة عشان تقفل'));ov.addEventListener('click',function(){ov.remove();});document.body.appendChild(ov);}
+  function upd(id,u,ok){return ref(id).update(u).then(function(){if(ok)note(ok);},function(){note('مااتحفظش — جرّب تاني');});}
+  function openCard(id){PS.sheet.open('dy:'+id,function(bx){drawCard(bx,id);});}
+  function drawCard(bx,id){var x=rows().filter(function(z){return z.id===id})[0];if(!x){PS.sheet.close();return;}var b=x.b,r=x.r,s=stOf(x);
+    bx.appendChild(el('h3','xs-title',b.n));bx.appendChild(el('p','cf-sub',C.K[b.k==='w'?'w':'s']+' · الاشتراك '+money(r.total)+' جنيه · حجز '+ago(DY.ms(b.at))));
+    var stt={pend:['o',r.paid?'دفع '+money(r.paid)+' — فاضل '+money(r.left):'⏳ مستني التحويل'],ok:['g','✓ الحجز اتأكد'],x:['x','الحجز ملغي']}[s];bx.appendChild(el('span','cf-tg big '+stt[0],stt[1]));
+    var dd=dupsOf(id);if(dd.length){var dv=el('div','cf-dup');dv.appendChild(el('b',null,'⚠️ فيه حجز تاني بنفس الاسم أو الرقم'));dd.forEach(function(z){dv.appendChild(bt('cf-mini','افتح «'+D[z].n+'»'+(D[z].x?' · ملغي':''),function(){openCard(z);}));});dv.appendChild(el('small',null,'لو اتسجّل مرتين بالغلط، امسح النسخة الزيادة من تحت.'));bx.appendChild(dv);}
+    if(r.done&&!b.x&&b.ph)bx.appendChild(waLink(x,confMsg(x),b.cs?'cf-full alt':'cf-full wa',b.cs?'✓ اتبعتله التأكيد — ابعته تاني':'📲 ابعت تأكيد الحجز لـ'+String(b.n).split(' ')[0],b.cs?null:'cs'));
+    var cq=el('div','cf-row');if(b.ph){var c=el('a','cf-btn','📞 '+b.ph);c.href='tel:'+b.ph;cq.appendChild(c);if(!r.done&&!b.x)cq.appendChild(waLink(x,remMsg(x),'cf-btn wa','📲 فكّره بالتحويل','rm'));}bx.appendChild(cq);
+    if(b.shot){var sh=el('div','cf-shot');var im=el('img');im.src=b.shot;im.alt='صورة التحويل';im.addEventListener('click',function(){lightbox(b.shot);});sh.appendChild(im);sh.appendChild(el('span',null,'📷 صورة التحويل اللي بعتها'+(b.sat?' · '+ago(DY.ms(b.sat)):'')));bx.appendChild(sh);}
+    if(!b.x&&!r.done){var pm=el('div','cf-pm');[['i','📱 إنستاباي'],['c','💵 كاش']].forEach(function(z){pm.appendChild(bt(payM===z[0]?'on':'',z[1],function(){payM=z[0];PS.sheet.redraw();}));});
+      bx.appendChild(el('div','cf-lb','الفلوس وصلت؟'));bx.appendChild(pm);bx.appendChild(bt('cf-full gold','✓ استلمت '+money(r.left)+' جنيه — أكّد الحجز',function(){addPay(x,r.left);}));
+      var ob=el('div','cf-row');var oi=el('input','cf-in');oi.inputMode='numeric';oi.placeholder='مبلغ تاني (لو دفع جزء)';ob.appendChild(oi);ob.appendChild(bt('cf-btn main','+ سجّل',function(){var v=+String(oi.value).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/\D/g,'');if(v>0)addPay(x,v);}));bx.appendChild(ob);}
+    var P=(b.pays||[]).map(function(p,i){return {p:p,i:i}});
+    if(P.length){bx.appendChild(el('div','cf-lb','الدفعات'));var lg=el('div','cf-log');P.forEach(function(z){var rw=el('div','cf-lr');rw.appendChild(el('b',null,'+'+money(z.p.a)));rw.appendChild(el('span',null,new Date(DY.ms(z.p.at)).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})));
+      var pmb=bt('pm '+(z.p.m||''),(z.p.m==='i'?'📱 إنستاباي':'💵 كاش')+' ⇄',function(){var L2=(b.pays||[]).slice(),o=Object.assign({},L2[z.i]);o.m=o.m==='i'?'c':'i';L2[z.i]=o;upd(id,{pays:L2},'اتغيّرت لـ'+(o.m==='i'?'إنستاباي':'كاش')+' ✓');});rw.appendChild(pmb);
+      var d=bt('','✕',function(){if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='امسحها؟';return;}var L2=(b.pays||[]).slice();L2.splice(z.i,1);upd(id,{pays:L2},'اتمسحت الدفعة');});rw.appendChild(d);lg.appendChild(rw);});bx.appendChild(lg);
+      bx.appendChild(el('p','cf-hint','دوس على الطريقة جنب الدفعة عشان تغيّرها كاش ↔ إنستاباي.'));}
+    var ed=el('details','cf-ed');ed.appendChild(el('summary',null,'✏️ تعديل الحجز'));var ks=el('select','cf-in');[['s','طالب · '+ar(C.PRICE.s)],['w','شغال · '+ar(C.PRICE.w)]].forEach(function(z){var o=el('option',null,z[1]);o.value=z[0];if(z[0]===(b.k==='w'?'w':'s'))o.selected=true;ks.appendChild(o);});ks.addEventListener('change',function(){upd(id,{k:ks.value},'اتعدّل');});ed.appendChild(ks);
+    ed.appendChild(bt('cf-btn','🔗 انسخ لينك حجزه',function(){copy(plink(id));}));
+    var xb=bt('cf-btn red',b.x?'↩︎ رجّع الحجز':'إلغاء الحجز',function(){if(!b.x&&xb.dataset.a!=='1'){xb.dataset.a='1';xb.textContent='متأكد؟ دوس تاني';return;}upd(id,b.x?{x:firebase.firestore.FieldValue.delete()}:{x:Date.now()},b.x?'رجع الحجز':'اتلغى الحجز');});ed.appendChild(xb);
+    var del=bt('cf-btn red','🗑 امسح الحجز نهائي',function(){if(del.dataset.a!=='1'){del.dataset.a='1';del.textContent=(b.pays||[]).length?'⚠️ عليه دفعات متسجّلة! متأكد؟ دوس تاني':'متأكد؟ هيتمسح خالص — دوس تاني';return;}ref(id).delete().then(function(){PS.sheet.close();note('اتمسح الحجز');},function(){note('مااتمسحش — جرّب تاني');});});ed.appendChild(del);bx.appendChild(ed);}
+  function addPay(x,v){var L2=(x.b.pays||[]).slice();L2.push({a:v,m:payM,at:Date.now()});upd(x.id,{pays:L2},'اتسجّل '+money(v)+' جنيه '+(payM==='i'?'إنستاباي':'كاش')+' ✓');}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-go="sday"]');if(t)setTimeout(render,40);});
+  var pan=$('p-sday');if(pan)new MutationObserver(function(){if(!pan.hidden)render();}).observe(pan,{attributes:true,attributeFilter:['hidden']});
+  setTimeout(function(){badge();start();},800);
 })();
 
 </script>
