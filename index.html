@@ -5551,8 +5551,10 @@ var CF=(function(){
     pig:ar(C.DEP)+' وبعدها أي مبلغ كل أسبوع لحد ٢٤ يناير'}[plan]||'';}
   function round5(x){return Math.floor(x/5)*5;}
   /* b: {k,plan,late,at,w,pays:[{a,at}],dat,x}, o: {disc:number} → schedule */
-  function calc(b,o){o=o||{};var T=o.today||today(),bd=isoOf(ms(b.at)),early=bd<=C.EARLY,k=b.k==='g'?'g':'s',plan=b.plan||'1w';
+  function calc(b,o){o=o||{};var T=o.today||today(),bd=isoOf(ms(b.at)),early=true,k=b.k==='g'?'g':'s',plan=b.plan||'1w';
     var pays=(b.pays||[]).map(function(p){return {a:+p.a||0,at:ms(p.at),m:p.m||'',dep:!!p.dep}}).sort(function(a,c){return a.at-c.at});
+    // early-bird = the 300 deposit actually paid by the end of 6 Dec (booking early is not enough)
+    var cum0=0,depD='';for(var q0=0;q0<pays.length;q0++){cum0+=pays[q0].a;if(cum0>=C.DEP){depD=isoOf(pays[q0].at);break;}}if(!depD&&b.dat)depD=isoOf(ms(b.dat));if(depD&&b.sat&&isoOf(ms(b.sat))<depD)depD=isoOf(ms(b.sat));early=depD?depD<=C.EARLY:T<=C.EARLY;
     var paid=0;pays.forEach(function(p){paid+=p.a});
     var it=base(plan,k).map(function(x){return {d:x[0],a:x[1]}}),note=[],missed=0,missedN=0;
     var lateCash=plan==='cash'&&!early;
@@ -5702,7 +5704,7 @@ var CF=(function(){
   function upd(id,u,ok){return ref(id).update(u).then(function(){if(ok)note(ok);},function(){note('مااتحفظش — جرّب تاني');});}
   function drawCard(bx,id){var x=rows().filter(function(z){return z.id===id})[0];if(!x){PS.sheet.close();return;}var b=x.b,r=x.r,s=stOf(x);
     bx.appendChild(el('h3','xs-title',b.n));
-    var info=[CF.C.K[b.k==='g'?'g':'s'],planName(b.plan),'حجز '+CF.dm(r.bd)+(r.early?'':' (بعد ٦ ديسمبر)')];if(b.w&&b.w!=='a')info.push('مع '+(b.wn||C.W[b.w]));bx.appendChild(el('p','cf-sub',info.join(' · ')));
+    var info=[CF.C.K[b.k==='g'?'g':'s'],planName(b.plan),'حجز '+CF.dm(r.bd)+(r.early?'':' (المقدم بعد ٦ ديسمبر — من غير خصم الحجز المبكر)')];if(b.w&&b.w!=='a')info.push('مع '+(b.wn||C.W[b.w]));bx.appendChild(el('p','cf-sub',info.join(' · ')));
     var stt={pend:['o',r.lateCash?'⏳ مستني الفلوس كلها':'⏳ مستني المقدم'],wait:['b','🕐 في قائمة الانتظار'],late:['r','متأخر '+money(r.late)],ok:['g','✓ كرسي '+ar(x.sn||'')],done:['g','✓ خلّص الدفع'],x:['x','الحجز ملغي']}[s];bx.appendChild(el('span','cf-tg big '+stt[0],stt[1]));
     var dd=dupsOf(id);if(dd.length){var dv=el('div','cf-dup');dv.appendChild(el('b',null,'⚠️ فيه '+(dd.length>1?ar(dd.length)+' حجوزات تانية':'حجز تاني')+' بنفس الاسم أو الرقم'));dd.forEach(function(z){var o=D[z],xr=rows().filter(function(q){return q.id===z})[0];dv.appendChild(bt('cf-mini','افتح «'+o.n+'» · '+(o.x?'ملغي':(xr&&xr.r.dep?'دفع '+money(xr.r.paid):'مدفعش'))+' · '+CF.dm(CF.isoOf(CF.ms(o.at))),function(){openCard(z);}));});dv.appendChild(el('small',null,'لو اتسجّل مرتين بالغلط، امسح النسخة اللي مدفعش فيها من «✏️ تعديل الحجز» تحت.'));bx.appendChild(dv);}
     if(r.dep&&!b.x&&b.ph)bx.appendChild(confBtn(x,b.cs?'cf-full alt':'cf-full wa'));
@@ -5716,7 +5718,7 @@ var CF=(function(){
         var ob=el('div','cf-row');var oi=el('input','cf-in');oi.inputMode='numeric';oi.placeholder='مبلغ تاني';ob.appendChild(oi);ob.appendChild(bt('cf-btn main','+ سجّل',function(){var v=+String(oi.value).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/\D/g,'');if(v>0)addPay(x,v);}));bx.appendChild(ob);}}
     bx.appendChild(el('div','cf-lb','الأقساط · الإجمالي '+money(r.total)+' · اتدفع '+money(r.paid)));var sc=el('div','cf-sch');var T=CF.today();
     r.items.forEach(function(z,i){var late=!z.done&&!z.dep&&!z.pig&&z.d<T;var it=el('div','cf-sc'+(z.done?' ok':'')+(late?' late':'')+(r.next===z&&!z.done?' nx':''));it.appendChild(el('i',null,z.done?'✓':(late?'!':ar(i+1))));
-      var sp=el('span',null,z.full?'المبلغ كله':z.dep?'المقدم':(z.pig?'الحصّالة — لحد ٢٤ يناير':CF.dm(z.d)));var sub=z.done?'':(late?'متأخر':'');if(z.p&&!z.done)sub+=(sub?' · ':'')+'دفع '+money(z.p);if(i===r.items.length-1&&!z.dep){if(r.disc)sub+=(sub?' · ':'')+'بعد خصم '+ar(r.disc);if(r.fee)sub+=(sub?' · ':'')+'فيه +١٠٠ حجز متأخر';}var isNx=r.next===z&&!z.done&&!z.dep&&!z.pig;if((late||isNx)&&b.ph&&!b.x){var ra=rmAgo(b,z.d);if(ra)sub+=(sub?' · ':'')+'📲 اتفكّر '+ra;}
+      var sp=el('span',null,z.full?'المبلغ كله':z.dep?'المقدم':(z.pig?'الحصّالة — لحد ٢٤ يناير':CF.dm(z.d)));var sub=z.done?'':(late?'متأخر':'');if(z.p&&!z.done)sub+=(sub?' · ':'')+'دفع '+money(z.p);if(i===r.items.length-1&&!z.dep){if(r.disc)sub+=(sub?' · ':'')+'بعد خصم '+ar(r.disc);if(r.fee)sub+=(sub?' · ':'')+'فيه +١٠٠ عشان المقدم اتدفع بعد ٦ ديسمبر';}var isNx=r.next===z&&!z.done&&!z.dep&&!z.pig;if((late||isNx)&&b.ph&&!b.x){var ra=rmAgo(b,z.d);if(ra)sub+=(sub?' · ':'')+'📲 اتفكّر '+ra;}
       if(sub)sp.appendChild(el('small',null,sub));it.appendChild(sp);it.appendChild(el('b',null,money(z.a)));
       if((late||isNx)&&b.ph&&!b.x){var wl=el('a','cf-wa'+(late?' late':''),'📲');wl.title=late?'فكّره بالقسط ده':'فكّره بالقسط الجاي';wl.setAttribute('aria-label',wl.title);wl.href='https://wa.me/'+intl(b.ph)+'?text='+encodeURIComponent(itMsg(x,z,late));wl.target='_blank';wl.rel='noopener';(function(d){wl.addEventListener('click',function(){var u={};u['rm.'+d]=Date.now();ref(id).update(u).catch(function(){});});})(z.d);it.appendChild(wl);}
       sc.appendChild(it);});bx.appendChild(sc);

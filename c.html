@@ -96,8 +96,10 @@ var CF=(function(){
     pig:ar(C.DEP)+' وبعدها أي مبلغ كل أسبوع لحد ٢٤ يناير'}[plan]||'';}
   function round5(x){return Math.floor(x/5)*5;}
   /* b: {k,plan,late,at,w,pays:[{a,at}],dat,x}, o: {disc:number} → schedule */
-  function calc(b,o){o=o||{};var T=o.today||today(),bd=isoOf(ms(b.at)),early=bd<=C.EARLY,k=b.k==='g'?'g':'s',plan=b.plan||'1w';
+  function calc(b,o){o=o||{};var T=o.today||today(),bd=isoOf(ms(b.at)),early=true,k=b.k==='g'?'g':'s',plan=b.plan||'1w';
     var pays=(b.pays||[]).map(function(p){return {a:+p.a||0,at:ms(p.at),m:p.m||'',dep:!!p.dep}}).sort(function(a,c){return a.at-c.at});
+    // early-bird = the 300 deposit actually paid by the end of 6 Dec (booking early is not enough)
+    var cum0=0,depD='';for(var q0=0;q0<pays.length;q0++){cum0+=pays[q0].a;if(cum0>=C.DEP){depD=isoOf(pays[q0].at);break;}}if(!depD&&b.dat)depD=isoOf(ms(b.dat));if(depD&&b.sat&&isoOf(ms(b.sat))<depD)depD=isoOf(ms(b.sat));early=depD?depD<=C.EARLY:T<=C.EARLY;
     var paid=0;pays.forEach(function(p){paid+=p.a});
     var it=base(plan,k).map(function(x){return {d:x[0],a:x[1]}}),note=[],missed=0,missedN=0;
     var lateCash=plan==='cash'&&!early;
@@ -144,7 +146,7 @@ var CF=(function(){
   var db=null;try{firebase.initializeApp(CFG);db=firebase.firestore();}catch(e){}
   var app=$('app'),pub={};
   var QS=new URLSearchParams(location.search),tok=QS.get('t')||'',BY=QS.get('by')==='1';
-  function seatsTxt(){var s=$('seats');if(pub.left==null){s.hidden=true;return;}s.hidden=false;s.textContent=pub.left>0?'فاضل '+ar(pub.left)+' كرسي من '+ar(C.CAP):'الكراسي خلصت · فيه قائمة انتظار';}
+  function seatsTxt(){var s=$('seats');if(pub.left==null){s.hidden=true;return;}s.hidden=false;s.textContent=pub.left>0?(pub.left<=15?'🔥 فاضل أماكن قليلة · احجز مكانك بسرعة':'الأماكن محدودة · احجز مكانك'):'الأماكن اتملت · فيه قائمة انتظار';}
   if(db)db.collection('confpub').doc('main').get().then(function(d){pub=(d.exists&&d.data())||{};seatsTxt();if(!tok&&F.step)drawForm();},function(){});
   function copy(t,ok){var done=function(){alert(ok||'اتنسخ ✓')};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('انسخ:',t)});return;}}catch(e){}prompt('انسخ:',t);}
   function myLink(id){return location.origin+location.pathname+'?t='+id;}
@@ -183,7 +185,7 @@ var CF=(function(){
       var r=CF.calc({k:F.k,plan:F.plan,late:F.late,at:Date.now(),pays:[]},{today:d,disc:0});
       var s=el('div','sum');s.style.marginTop='12px';
       function row(a,b,cl){var x=el('div','r'+(cl?' '+cl:''));x.appendChild(el('span',null,a));x.appendChild(el('span',null,b));s.appendChild(x);}
-      row(C.K[F.k]+(early?' · حجز مبكر':''),money(r.total+r.cashD-r.fee));if(r.fee)row('حجز بعد ٦ ديسمبر','+ '+ar(r.fee));if(r.cashD)row('كاش قبل ٦ ديسمبر','− '+ar(r.cashD),'g');
+      row(C.K[F.k]+(early?' · حجز مبكر':''),money(r.total+r.cashD-r.fee));if(r.fee)row('بعد ٦ ديسمبر (من غير خصم الحجز المبكر)','+ '+ar(r.fee));if(r.cashD)row('كاش قبل ٦ ديسمبر','− '+ar(r.cashD),'g');
       row('الإجمالي',money(r.total)+' جنيه','t');c.appendChild(s);
       if(disc)c.appendChild(el('div','hint','🎁 لو '+({f:'صاحبك',e:'خطيبك/خطيبتك',b:'أخوك/أختك'})[F.w]+' حجز لحد '+CF.dm(CF.winEnd(Date.now()))+' (أسبوع من النهاردة) ودفع المقدم، هينزل '+ar(disc)+' جنيه '+C.WD[F.w]+' من آخر قسط ليك وله. بعد كده، أو لو ماحجزش ودفع، مفيش خصم.'));
       c.appendChild(el('label','lb','مواعيد الدفع'));var sch=el('div');r.items.forEach(function(x,i){var it=el('div','sc');it.appendChild(el('i',null,ar(i+1)));var sp=el('span',null,x.full?'المبلغ كله مرة واحدة':(x.dep?'المقدم':(x.pig?'الباقي على مراحل':'الأحد '+CF.dm(x.d))));if(x.dep)sp.appendChild(el('small',null,'عشان كرسيك يتثبّت'));if(x.pig)sp.appendChild(el('small',null,'أي مبلغ كل أحد لحد ٢٤ يناير'));it.appendChild(sp);it.appendChild(el('b',null,money(x.a)));sch.appendChild(it);});c.appendChild(sch);}
@@ -208,7 +210,7 @@ var CF=(function(){
     top.appendChild(el('div','cmp',C.K[b.k==='g'?'g':'s']+' · '+(C.PLANS.filter(function(x){return x[0]===b.plan})[0]||['',''])[1]+(b.w&&b.w!=='a'?' · مع '+(b.wn||C.W[b.w]):'')));
     if(r.dep){var bar=el('div','bar'),bi=el('i');bi.style.width=Math.min(100,r.paid/r.total*100)+'%';bar.appendChild(bi);top.appendChild(bar);
       var sm=el('div','sum');[['اتدفع',money(r.paid),'g'],['فاضل',money(r.left),''],['الإجمالي',money(r.total)+' جنيه','t']].forEach(function(x){var rr=el('div','r'+(x[2]?' '+x[2]:''));rr.appendChild(el('span',null,x[0]));rr.appendChild(el('span',null,x[1]));sm.appendChild(rr);});top.appendChild(sm);}
-    if(b.seat==='wait')top.appendChild(el('div','hint mu','الكراسي الـ'+ar(C.CAP)+' اتملت قبل ما مقدمك يوصل. انت في قائمة الانتظار، وأول ما كرسي يفضى هنكلّمك.'));
+    if(b.seat==='wait')top.appendChild(el('div','hint mu','الأماكن اتملت قبل ما مقدمك يوصل. انت في قائمة الانتظار، وأول ما كرسي يفضى هنكلّمك.'));
     app.appendChild(top);
     if(!r.dep){var pc=el('div','pay');pc.appendChild(el('b',null,r.lateCash?'ادفع المبلغ كله '+money(r.need)+' جنيه مرة واحدة عشان كرسيك يتثبّت':'ادفع المقدم '+ar(C.DEP)+' جنيه عشان كرسيك يتثبّت'));
       var nm=el('div','num');nm.appendChild(el('span',null,C.PAYTO));nm.appendChild(bt('','انسخ',function(){copy(C.PAYTO,'اتنسخ الرقم ✓');}));pc.appendChild(nm);
@@ -221,7 +223,7 @@ var CF=(function(){
     r.items.forEach(function(x,i){var late=!x.done&&!x.dep&&x.d<CF.today()&&!x.pig,nx=r.next===x;var it=el('div','sc'+(x.done?' ok':'')+(late?' late':'')+(nx&&!x.done?' nx':''));
       it.appendChild(el('i',null,x.done?'✓':(late?'!':ar(i+1))));var sp=el('span',null,x.full?'المبلغ كله':(x.dep?'المقدم':(x.pig?'الباقي على مراحل':'الأحد '+CF.dm(x.d))));
       var sub=x.done?'اتدفع':(late?'متأخر'+(x.p?' · دفعت '+money(x.p)+' منه':''):(x.pig?'أي مبلغ كل أحد · لحد ٢٤ يناير'+(x.p?' · دفعت '+money(x.p):''):(nx?'القسط الجاي':'')+(x.p?' · دفعت '+money(x.p)+' منه':'')));
-      if(i===r.items.length-1&&!x.dep&&(r.disc||r.fee))sub+=(sub?' · ':'')+(r.disc?'بعد '+(C.WD[b.w]||'الخصم'):'')+(r.fee?(r.disc?' و':'')+'فيه ١٠٠ الحجز المتأخر':'');
+      if(i===r.items.length-1&&!x.dep&&(r.disc||r.fee))sub+=(sub?' · ':'')+(r.disc?'بعد '+(C.WD[b.w]||'الخصم'):'')+(r.fee?(r.disc?' و':'')+'فيه ١٠٠ عشان المقدم اتدفع بعد ٦ ديسمبر':'');
       if(sub)sp.appendChild(el('small',null,sub));it.appendChild(sp);it.appendChild(el('b',null,money(x.a)));sc.appendChild(it);});
     if(b.w&&b.w!=='a'&&!b.dsc){var we=CF.winEnd(b.at);if(b.dsx||(CF.today()>we&&!b.lk))sc.appendChild(el('div','hint mu','⌛ '+C.WD[b.w]+' كان لازم '+(b.wn||'')+' يحجز لحد '+CF.dm(we)+' (أسبوع من حجزك)، فالخصم مش هيتحسب.'));else sc.appendChild(el('div','hint','🎁 '+C.WD[b.w]+' '+ar(C.DISC[b.w])+' جنيه بيتحسب بس لما '+(b.wn||'')+' يحجز لحد '+CF.dm(we)+' (أسبوع من حجزك) ويدفع المقدم، وساعتها بيتشال من آخر قسط. لحد كده لسه متحسبش.'));}
     if(b.dsc)sc.appendChild(el('div','hint','✓ '+(C.WD[b.w]||'الخصم')+' اتحسب: −'+ar(b.dsc)+' من آخر قسط'));
